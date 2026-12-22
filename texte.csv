@@ -1,0 +1,70 @@
+schluessel;de;en
+app.titel;Lainbachtal Messdaten;Lainbachtal monitoring data
+nav.aktuell;Aktuell;Current
+nav.verlauf;Verlauf;Time series
+nav.regen_pegel;Regen und Bach;Rain and stream
+nav.karte;Messstationen;Stations
+nav.forschung;Forschung;Research
+aktuell.intro;Aktuelle, automatisch geprüfte Messwerte der Wetterstation Eibelsfleck und des Pegels Lainbach.;Current, automatically checked data from the Eibelsfleck weather station and the Lainbach stream gauge.
+aktuell.stand;Stand: %s;As of: %s
+aktuell.veraltet;keine aktuellen Daten;no recent data
+aktuell.keine_daten;keine geprüften Daten;no checked data
+aktuell.niederschlag_24h;Niederschlag 24 h;Precipitation 24 h
+aktuell.trend_steigt;steigend;rising
+aktuell.trend_faellt;fallend;falling
+aktuell.trend_gleich;gleichbleibend;steady
+aktuell.letzte_7_tage;Letzte 7 Tage;Last 7 days
+verlauf.parameter;Messgröße;Variable
+verlauf.ansicht;Ansicht;View
+verlauf.stuendlich;Letzte 7 Tage (stündlich);Last 7 days (hourly)
+verlauf.taeglich;Tageswerte;Daily values
+verlauf.zeitraum;Zeitraum;Period
+verlauf.hinweis;Angezeigt werden nur automatisch geprüfte Werte. Lücken entstehen bei Übertragungsausfällen oder wenn Werte die Prüfung nicht bestehen.;Only automatically checked values are shown. Gaps occur during transmission outages or when values fail the checks.
+regen.titel;Wie reagiert der Lainbach auf Regen?;How does the Lainbach respond to rain?
+regen.intro;Nach starkem Regen steigt der Wasserstand im Lainbach. Gleichzeitig sinkt meist die elektrische Leitfähigkeit, weil Regenwasser kaum gelöste Stoffe enthält und das Bachwasser verdünnt.;After heavy rain the water level in the Lainbach rises. At the same time the electrical conductivity usually drops because rainwater contains few dissolved substances and dilutes the stream water.
+regen.niederschlag;Niederschlag Eibelsfleck (mm/h);Precipitation Eibelsfleck (mm/h)
+regen.pegel;Wasserstand und Leitfähigkeit Lainbach;Water level and conductivity Lainbach
+karte.intro;Lage der Messstationen im Lainbachtal.;Location of the monitoring stations in the Lainbach valley.
+forschung.login_titel;Zugang für Forschende;Access for researchers
+forschung.passwort;Passwort;Password
+forschung.anmelden;Anmelden;Log in
+forschung.falsch;Passwort nicht korrekt.;Incorrect password.
+forschung.abgelaufen;Dieser Zugang ist abgelaufen. Bitte neuen Zugang anfragen.;This access has expired. Please request a new one.
+forschung.angemeldet;Angemeldet als: %s;Logged in as: %s
+forschung.gueltig_bis;gültig bis %s;valid until %s
+forschung.abmelden;Abmelden;Log out
+forschung.explorer;Explorer;Explorer
+forschung.verfuegbarkeit;Datenverfügbarkeit;Data availability
+forschung.download;Download;Download
+forschung.referenz;Parameter und Wartung;Parameters and maintenance
+forschung.station;Station;Station
+forschung.parameter;Parameter (max. 4);Parameters (max. 4)
+forschung.aggregation;Auflösung;Resolution
+forschung.roh;Rohdaten (alle Werte);Raw data (all values)
+forschung.stunde;Stundenwerte;Hourly values
+forschung.tag;Tageswerte;Daily values
+forschung.flags;Flags (nur Rohdaten);Flags (raw data only)
+forschung.flag0;0 ok;0 ok
+forschung.flag1;1 verdächtig;1 suspicious
+forschung.flag2;2 falsch;2 bad
+forschung.flag3;3 Wartung;3 maintenance
+forschung.zeichnen;Anzeigen;Show
+forschung.roh_limit;Rohdaten bitte für höchstens %s Tage anzeigen.;Please show raw data for at most %s days.
+forschung.zu_viele_einheiten;Mehr als zwei Einheiten: nur die ersten zwei werden angezeigt.;More than two units: only the first two are shown.
+forschung.folgt;Folgt im nächsten Schritt.;Coming in the next step.
+allg.keine_daten;Für diese Auswahl gibt es keine Daten.;No data for this selection.
+allg.datenstand;Datenstand;Data as of
+param.EIBELSFL01.11;Lufttemperatur;Air temperature
+param.EIBELSFL01.12;Relative Luftfeuchte;Relative humidity
+param.EIBELSFL01.15;Windböen;Wind gusts
+param.EIBELSFL01.107;Schneehöhe;Snow depth
+param.EIBELSFL01.1020;Niederschlag;Precipitation
+param.LAINBACH01.0001;Wasserstand;Water level
+param.LAINBACH01.0002;Wassertemperatur;Water temperature
+param.LAINBACH01.0006;Elektrische Leitfähigkeit;Electrical conductivity
+station.EIBELSFL01;Wetterstation Eibelsfleck;Eibelsfleck weather station
+station.LAINBACH01;Pegel Lainbach;Lainbach stream gauge
+station.SCHMIEDLAINE;Pegel Schmiedlaine;Schmiedlaine stream gauge
+station.KOTLAINE;Pegel Kotlaine;Kotlaine stream gauge
+station.KOHLSTATT;Wetterstation Kohlstatt;Kohlstatt weather station
+allg.monate;Jan,Feb,Mär,Apr,Mai,Jun,Jul,Aug,Sep,Okt,Nov,Dez;Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec

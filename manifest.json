@@ -2355,6 +2355,42 @@
         "RemoteSha.Version": "0.9.5"
       }
     },
+    "writexl": {
+      "Source": "CRAN",
+      "Repository": "https://cran.rstudio.com",
+      "description": {
+        "Package": "writexl",
+        "Type": "Package",
+        "Title": "Export Data Frames to Excel 'xlsx' Format",
+        "Version": "2.0.1",
+        "Authors@R": "c(\n    person(\"Jeroen\", \"Ooms\", role = \"aut\", comment = c(ORCID = \"0000-0002-4035-0289\")),\n    person(\"Bill\", \"Denney\", ,\"wdenney@humanpredictions.com\", role = c(\"aut\", \"cre\"),\n      comment = c(ORCID=\"0000-0002-5759-428X\")),\n    person(\"John McNamara\", role = \"cph\",\n      comment = \"Author of libxlsxwriter (see AUTHORS and COPYRIGHT files for details)\"))",
+        "Description": "Zero-dependency data frame to xlsx exporter based on 'libxlsxwriter'\n    <https://libxlsxwriter.github.io>. Fast and no Java or Excel required.",
+        "License": "BSD_2_clause + file LICENSE",
+        "Copyright": "Jeroen Ooms. For copyright notices of bundled third-party\ncode (libxlsxwriter and dependencies), see COPYRIGHT.",
+        "Encoding": "UTF-8",
+        "URL": "https://ropensci.r-universe.dev/writexl\nhttps://docs.ropensci.org/writexl/",
+        "BugReports": "https://github.com/ropensci/writexl/issues",
+        "Suggests": "grDevices, graphics, spelling, readxl, nycflights13, testthat\n(>= 3.2.0), xml2, bit64, knitr, rmarkdown",
+        "VignetteBuilder": "knitr",
+        "Language": "en-US",
+        "SystemRequirements": "zlib",
+        "Config/testthat/edition": "3",
+        "Config/roxygen2/version": "8.1.0",
+        "NeedsCompilation": "yes",
+        "Packaged": "2026-08-20 23:16:54 UTC; bill",
+        "Author": "Jeroen Ooms [aut] (ORCID: <https://orcid.org/0000-0002-4035-0289>),\n  Bill Denney [aut, cre] (ORCID: <https://orcid.org/0000-0002-5759-428X>),\n  John McNamara [cph] (Author of libxlsxwriter (see AUTHORS and COPYRIGHT\n    files for details))",
+        "Maintainer": "Bill Denney <wdenney@humanpredictions.com>",
+        "Repository": "CRAN",
+        "Date/Publication": "2026-08-21 13:10:02 UTC",
+        "Built": "R 4.6.2; x86_64-w64-mingw32; 2026-12-17 02:10:28 UTC; windows",
+        "Archs": "x64",
+        "RemoteType": "standard",
+        "RemotePkgRef": "writexl",
+        "RemoteRef": "writexl",
+        "RemoteRepos": "https://cran.rstudio.com",
+        "RemoteSha.Version": "2.0.1"
+      }
+    },
     "xfun": {
       "Source": "CRAN",
       "Repository": "https://cran.rstudio.com",
@@ -2485,6 +2521,42 @@
         "RemoteSha.Version": "2.3.12"
       }
     },
+    "zip": {
+      "Source": "CRAN",
+      "Repository": "https://cran.rstudio.com",
+      "description": {
+        "Package": "zip",
+        "Title": "Cross-Platform 'zip' Compression",
+        "Version": "3.0.2",
+        "Authors@R": "c(\n    person(\"Gábor\", \"Csárdi\", , \"csardi.gabor@gmail.com\", role = c(\"aut\", \"cre\")),\n    person(\"Kuba\", \"Podgórski\", role = \"ctb\"),\n    person(\"Rich\", \"Geldreich\", role = \"ctb\"),\n    person(\"Arm Limited\", role = c(\"ctb\", \"cph\"),\n           comment = \"bundled Mbed TLS crypto subset in src/mbedtls/ (Apache-2.0)\"),\n    person(\"Posit Software, PBC\", role = c(\"cph\", \"fnd\"),\n           comment = c(ROR = \"03wc8by49\"))\n  )",
+        "Description": "Cross-Platform 'zip' Compression Library. A replacement for\n    the 'zip' function, that does not require any additional external\n    tools on any platform.",
+        "License": "MIT + file LICENSE",
+        "URL": "https://github.com/r-lib/zip, https://r-lib.github.io/zip/",
+        "BugReports": "https://github.com/r-lib/zip/issues",
+        "LinkingTo": "cli",
+        "Suggests": "callr, cli, curl, pillar, processx, R6, testthat, webfakes,\nwithr",
+        "Config/Needs/website": "tidyverse/tidytemplate",
+        "Config/testthat/edition": "3",
+        "Config/testthat/parallel": "true",
+        "Config/testthat/start-first": "large-files, http",
+        "Config/usethis/last-upkeep": "2025-05-07",
+        "Encoding": "UTF-8",
+        "Config/roxygen2/version": "8.0.0",
+        "NeedsCompilation": "yes",
+        "Packaged": "2026-07-31 21:25:10 UTC; gaborcsardi",
+        "Author": "Gábor Csárdi [aut, cre],\n  Kuba Podgórski [ctb],\n  Rich Geldreich [ctb],\n  Arm Limited [ctb, cph] (bundled Mbed TLS crypto subset in src/mbedtls/\n    (Apache-2.0)),\n  Posit Software, PBC [cph, fnd] (ROR: <https://ror.org/03wc8by49>)",
+        "Maintainer": "Gábor Csárdi <csardi.gabor@gmail.com>",
+        "Repository": "CRAN",
+        "Date/Publication": "2026-08-04 18:00:02 UTC",
+        "Built": "R 4.6.2; x86_64-w64-mingw32; 2026-12-17 03:17:07 UTC; windows",
+        "Archs": "x64",
+        "RemoteType": "standard",
+        "RemotePkgRef": "zip",
+        "RemoteRef": "zip",
+        "RemoteRepos": "https://cran.rstudio.com",
+        "RemoteSha.Version": "3.0.2"
+      }
+    },
     "zoo": {
       "Source": "CRAN",
       "Repository": "https://cran.rstudio.com",
@@ -2523,25 +2595,34 @@
       "checksum": "5a9296bd6fd6ad607ac086eff834161f"
     },
     "R/00_pakete.R": {
-      "checksum": "2c0ac4e42fefde9c27d5531b8f52e048"
+      "checksum": "0560d4d429f0fc6499c0f748a2de6cc8"
     },
     "R/01_texte.R": {
       "checksum": "e95f6d441b3688a82f55348f9f38952f"
     },
     "R/02_daten.R": {
-      "checksum": "9278ce1b665d903212a4b44bc73ff4a3"
+      "checksum": "d9eb57542f645d1eefb2eca69984c0b0"
     },
     "R/10_gaeste.R": {
-      "checksum": "88c36a693fea6f9737cef8588abd52b2"
+      "checksum": "a77cf3e5ed6bdf3f2caf29de4984276d"
     },
     "R/20_zugang.R": {
-      "checksum": "93f4e64a2d33ac13d345c86dfffc5626"
+      "checksum": "b120a6572c49f237811aee69024f8a11"
     },
     "R/30_forschung.R": {
-      "checksum": "8ec57a4e4be9d29032b5aa5f569dbc02"
+      "checksum": "b9801fe226b65444cd8965bd14c3d24d"
+    },
+    "R/40_verfuegbarkeit.R": {
+      "checksum": "ce2368086ba4663f670b9579193941fc"
+    },
+    "R/50_download.R": {
+      "checksum": "3b6480985fc8e9ef3dcedbac13023871"
+    },
+    "R/60_betrieb.R": {
+      "checksum": "217740a745a7d716bd514b876c5b94b8"
     },
     "R/90_app.R": {
-      "checksum": "3cd327c563ad85ad9189ad3a24a651e3"
+      "checksum": "73ccd3ee7f2bb207216933d0b0c8e3ba"
     },
     "start_lokal.R": {
       "checksum": "827b7b091a75d816f466f13b5900f9a6"
@@ -2550,10 +2631,10 @@
       "checksum": "d914356dbf5209355b09440e5bf41a46"
     },
     "texte.csv": {
-      "checksum": "b5fd5a10373279488d4ac187a1685098"
+      "checksum": "23d3d8fd7a99d073a6d2ef090efbe036"
     },
     "www/lbt.css": {
-      "checksum": "c431afd3b722e23b5cd75d09872c6187"
+      "checksum": "377ddcdca92b2fe687c6503f611e46e1"
     }
   },
   "users": null

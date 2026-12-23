@@ -68,3 +68,83 @@ station.SCHMIEDLAINE;Pegel Schmiedlaine;Schmiedlaine stream gauge
 station.KOTLAINE;Pegel Kotlaine;Kotlaine stream gauge
 station.KOHLSTATT;Wetterstation Kohlstatt;Kohlstatt weather station
 allg.monate;Jan,Feb,Mär,Apr,Mai,Jun,Jul,Aug,Sep,Okt,Nov,Dez;Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec
+verf.jahr;Jahr;Year
+verf.alle_jahre;alle Jahre;all years
+verf.hinweis;Farbe = Anteil der automatisch geprüften Werte (Flag 0) an den erwarteten Werten des Tages. Ab 80 % (Summen 90 %) werden Stunden- und Tageswerte berechnet.;Colour = share of automatically checked values (flag 0) of the expected values per day. Hourly and daily values are computed from 80 % (sums 90 %).
+verf.tabelle;Übersicht im gewählten Zeitraum;Summary for the selected period
+verf.erster;erster Tag;first day
+verf.letzter;letzter Tag;last day
+verf.anteil;Tage mit mind. 80 %;days with at least 80 %
+dl.stationen;Stationen;Stations
+dl.parameter;Parameter;Parameters
+dl.alle;alle;all
+dl.keine;keine;none
+dl.flags;Flags;Flags
+dl.roh_hinweis;Rohdaten enthalten jeden einzelnen Messwert mit Flag. Höchstens %s Parametertage je Download (z. B. 10 Parameter für 200 Tage).;Raw data contain every single value with its flag. At most %s parameter-days per download (e.g. 10 parameters for 200 days).
+dl.abdeckung_spalten;Spalten zur Abdeckung mitliefern (n, n erwartet, Abdeckung);Include coverage columns (n, n expected, coverage)
+dl.zeitzone;Zeitzone;Time zone
+dl.tz_utc;UTC;UTC
+dl.tz_berlin;Ortszeit (MEZ/MESZ);Local time (CET/CEST)
+dl.tz_mez;MEZ ohne Sommerzeit (UTC+1);CET without daylight saving (UTC+1)
+dl.form;Tabellenform;Table layout
+dl.lang;lang (eine Zeile je Wert);long (one row per value)
+dl.breit;breit (eine Spalte je Parameter);wide (one column per parameter)
+dl.format;Dateiformat;File format
+dl.csv_de;CSV (Excel deutsch: Semikolon, Dezimalkomma);CSV (semicolon, decimal comma)
+dl.csv_int;CSV (international: Komma, Dezimalpunkt);CSV (comma, decimal point)
+dl.zusammenstellen;Daten zusammenstellen;Prepare data
+dl.herunterladen;Herunterladen (ZIP);Download (ZIP)
+dl.anleitung;Auswahl links treffen und auf „Daten zusammenstellen“ klicken. Danach erscheinen Umfang, Vorschau und der Download.;Make your selection on the left and click 'Prepare data'. Size, preview and the download button will then appear.
+dl.bereit;Bereit: %s Zeilen, %s Spalten. Die ZIP-Datei enthält die Daten und eine README.txt mit allen Angaben.;Ready: %s rows, %s columns. The ZIP file contains the data and a README with all details.
+dl.vorschau;Vorschau (erste 10 Zeilen);Preview (first 10 rows)
+dl.lade;Daten werden geladen …;Loading data …
+dl.keine_parameter;Bitte mindestens einen Parameter wählen.;Please select at least one parameter.
+dl.keine_flags;Bitte mindestens ein Flag wählen.;Please select at least one flag.
+dl.zeitraum_falsch;Der Zeitraum ist ungültig.;The period is invalid.
+dl.roh_zu_gross;Zu viele Rohdaten: Tage × Parameter darf höchstens %s sein. Bitte Zeitraum oder Parameter verringern oder Stundenwerte wählen.;Too much raw data: days × parameters must not exceed %s. Please shorten the period, select fewer parameters or use hourly values.
+dl.zu_gross;Die Auswahl ist zu groß. Bitte in mehrere Downloads aufteilen.;The selection is too large. Please split it into several downloads.
+dl.excel_zu_gross;Zu viele Zeilen für Excel (max. 1.048.575). Bitte CSV oder Parquet wählen oder die Auswahl verkleinern.;Too many rows for Excel (max. 1,048,575). Please choose CSV or Parquet or reduce the selection.
+dl.spalte_id;ID;ID
+dl.spalte_name;Parameter;Parameter
+dl.lm_titel;Lainbachtal Messdaten – Download;Lainbachtal monitoring data – download
+dl.lm_erstellt;Erstellt;Created
+dl.lm_zeilen;Zeilen;Rows
+dl.lm_zeit_hinweis;(Stundenwerte: Zeit = Beginn der Stunde);(hourly values: time = start of the hour)
+dl.lm_parameter;Parameter (Station, ID, Name, Einheit, Aggregation):;Parameters (station, ID, name, unit, aggregation):
+dl.lm_flags;Flags (Qualitätskennzeichen):;Flags (quality codes):
+dl.lm_agg_roh;Rohdaten: alle übertragenen Einzelwerte mit automatischem Qualitätsflag. Spalte quelle: ftp = Datenfernübertragung, hydras = nachträglich aus Hydras ergänzt.;Raw data: all transmitted single values with automatic quality flag. Column quelle: ftp = remote transfer, hydras = added later from Hydras.
+dl.lm_agg_agg;Stunden- und Tageswerte werden nur aus Werten mit Flag 0 berechnet (Mittel, Summe usw. je Parameter, siehe oben). Ein Wert fehlt, wenn weniger als 80 % (Summen: 90 %) der erwarteten Einzelwerte vorhanden sind. Tageswerte beziehen sich auf Kalendertage in Ortszeit (MEZ/MESZ).;Hourly and daily values are computed only from values with flag 0 (mean, sum etc. per parameter, see above). A value is missing if less than 80 % (sums: 90 %) of the expected single values are available. Daily values refer to calendar days in local time (CET/CEST).
+dl.lm_zitieren;Bitte bei Verwendung angeben:;Please cite as:
+dl.zitierhinweis;Lehrstuhl für Physische Geographie, Katholische Universität Eichstätt-Ingolstadt (%s): Meteorologische und hydrologische Messdaten Lainbachtal. Bezogen über die Lainbachtal-Messdaten-App, abgerufen am %s.;Chair of Physical Geography, Catholic University of Eichstätt-Ingolstadt (%s): Meteorological and hydrological monitoring data Lainbach valley. Obtained via the Lainbachtal monitoring data app, retrieved on %s.
+betrieb.titel;Betrieb;Operations
+betrieb.lauf;Aufbereitung;Processing
+betrieb.sensoren;Sensoren;Sensors
+betrieb.zugaenge;Zugänge;Access
+betrieb.warnung;Warnung;warning
+betrieb.alarm;Alarm;alert
+betrieb.kein_status;Keine Statusdatei gefunden. Läuft die neue Version der Aufbereitung?;No status file found. Is the new version of the processing running?
+betrieb.letzter_lauf;Letzter Lauf: %s (vor %s Stunden);Last run: %s (%s hours ago)
+betrieb.fehler_in;Fehler in: %s;Errors in: %s
+betrieb.protokoll;Ganzes Protokoll des Laufs;Full log of the run
+betrieb.letzter_wert;letzter Wert;last value
+betrieb.zeitpunkt;Zeitpunkt;Time
+betrieb.flags_24h_7d;Flag 1/2 (24 h / 7 Tage);Flag 1/2 (24 h / 7 days)
+betrieb.hinweis;Hinweis;Note
+betrieb.grund_alter;seit %s h kein Wert;no value for %s h
+betrieb.grund_flags;viele verdächtige/falsche Werte (%s %% / %s %%);many suspicious/bad values (%s %% / %s %%)
+betrieb.sensoren_hinweis;Gelb/Rot je Parameter: deutlich älter als die übrigen Werte der Station, viele Werte mit Flag 1 oder 2, oder ein Grenzwert (Batterie, Funk, Behälter) ist über- oder unterschritten. Schwellen: Block warnungen in config.yml der Aufbereitung.;Yellow/red per parameter: much older than the other values of the station, many values with flag 1 or 2, or a limit (battery, radio, container) is exceeded. Thresholds: block warnungen in config.yml of the processing.
+betrieb.rolle;Rolle;Role
+betrieb.bis;gültig bis;valid until
+betrieb.unbegrenzt;unbegrenzt;unlimited
+betrieb.abgelaufen;abgelaufen;expired
+betrieb.tage_rest;noch %s Tage;%s days left
+betrieb.zugaenge_hinweis;Gelb: läuft in den nächsten 30 Tagen ab. Ändern über passwort_erzeugen.R und die Variable LBT_ZUGAENGE in Connect Cloud.;Yellow: expires within 30 days. Change via passwort_erzeugen.R and the variable LBT_ZUGAENGE in Connect Cloud.
+betrieb.grund_rueckstand;%s h hinter den übrigen Werten der Station;%s h behind the other values of the station
+betrieb.station_letzter;neuester Wert %s (vor %s Stunden);latest value %s (%s hours ago)
+dl.lm_foerderung;Förderung:;Funding:
+dl.foerderung;Das Messnetz im Lainbachtal wird durch das Forschungskolleg Naturwissenschaften Mensch und Natur an der KU Eichstätt-Ingolstadt finanziert.;The monitoring network in the Lainbachtal is funded by the Research center for advanced studies in natural sciences: human and nature at the KU Eichstaett-Ingolstadt.
+verf.klasse1;keine geprüften Werte;no checked values
+verf.klasse2;unter 50 %;below 50 %
+verf.klasse3;50 bis 80 %;50 to 80 %
+verf.klasse4;80 bis 95 %;80 to 95 %
+verf.klasse5;95 % und mehr;95 % or more

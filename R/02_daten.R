@@ -45,6 +45,8 @@ lies <- function(pfad) {
   datei <- hole_datei(pfad, md5)
   x <- if (grepl("\\.parquet$", pfad)) {
     as.data.table(nanoparquet::read_parquet(datei))
+  } else if (grepl("\\.json$", pfad)) {
+    return(.speicher[[schluessel]] <- jsonlite::fromJSON(datei))
   } else if (grepl("\\.rds$", pfad)) {
     as.data.table(readRDS(datei))
   } else {

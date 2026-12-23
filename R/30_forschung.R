@@ -1,6 +1,7 @@
 # Forschungsbereich -------------------------------------------------------------
 # Wird erst nach erfolgreicher Anmeldung erzeugt (die Inhalte liegen vorher nicht im Browser).
-# Bisher: Explorer und Referenztabellen. Datenverfuegbarkeit und Download folgen.
+# Reiter: Explorer, Datenverfuegbarkeit (40_verfuegbarkeit.R), Download (50_download.R),
+# Betrieb (60_betrieb.R, nur Rolle admin), Referenztabellen.
 
 ROH_MAX_TAGE <- 62
 
@@ -35,8 +36,9 @@ forschung_ui <- function(id, params, zugang) {
           uiOutput(ns("hinweis")),
           dygraphOutput(ns("grafik"), height = "460px")
         )),
-      nav_panel(tr("forschung.verfuegbarkeit"), p(class = "text-muted mt-3", tr("forschung.folgt"))),
-      nav_panel(tr("forschung.download"), p(class = "text-muted mt-3", tr("forschung.folgt"))),
+      nav_panel(tr("forschung.verfuegbarkeit"), verfuegbarkeit_ui(ns("verf"), params)),
+      nav_panel(tr("forschung.download"), download_ui(ns("dl"), params)),
+      if (ist_admin(zugang)) nav_panel(tr("betrieb.titel"), betrieb_ui(ns("betrieb"))),
       nav_panel(tr("forschung.referenz"),
         h5(class = "mt-3", "parameter.csv"), tableOutput(ns("t_param")),
         h5("wartung.csv"), tableOutput(ns("t_wartung")))
@@ -44,8 +46,14 @@ forschung_ui <- function(id, params, zugang) {
   )
 }
 
-forschung_server <- function(id, params, abmelden) {
+FLAG_FARBEN <- c("#dd6b20", "#c53030", "#805ad5")   # Flag 1 verdaechtig, 2 falsch, 3 Wartung
+ist_admin <- function(z) !is.null(z) && identical(z$rolle, "admin")
+
+forschung_server <- function(id, params, zugang, abmelden) {
   moduleServer(id, function(input, output, session) {
+    betrieb_server("betrieb", params, zugang)
+    verfuegbarkeit_server("verf", params)
+    download_server("dl", params, zugang)
     observeEvent(input$abmelden, abmelden())
 
     observeEvent(input$station, {
@@ -96,12 +104,29 @@ forschung_server <- function(id, params, abmelden) {
         behalten <- einh %in% e[1:2]
         w <- w[, c(TRUE, behalten), with = FALSE]; einh <- einh[behalten]; namen <- namen[behalten]
       }
+      farben <- c("#2b6cb0", "#319795", "#2f855a", "#4a5568")   # ohne Orange/Rot/Lila (Flag-Farben)
+      achse <- ifelse(einh == e[1], "y", "y2")
+      roh <- d$zeit == "datetime" && input$agg == "roh"
+      # Admin: Werte mit Flag 1-3 zusaetzlich als farbige Punkte
+      extra <- list()
+      if (roh && ist_admin(zugang())) {
+        pa_beh <- d$pa[match(namen, paste0(param_name(rep(d$st, length(d$pa)), d$pa, params), " (",
+                                           param_einheit(rep(d$st, length(d$pa)), d$pa, params), ")"))]
+        for (i in seq_along(pa_beh)) for (k in 1:3) {
+          f <- d$x[param_id == pa_beh[i] & flag == k, .(datetime, value)]
+          if (nrow(f) == 0) next
+          sp <- paste0(namen[i], " ", tr(paste0("forschung.flag", k)))
+          w[f, on = "datetime", (sp) := i.value]
+          extra[[sp]] <- list(achse = achse[i], farbe = FLAG_FARBEN[k])
+        }
+      }
       z <- als_xts(w[[1]], as.matrix(w[, -1]))
       g <- dygraph(z)
       g <- dyOptions(g, labelsUTC = TRUE, connectSeparatedPoints = FALSE, gridLineColor = "#e2e8f0",
-                     drawPoints = d$zeit == "datetime" && input$agg == "roh", pointSize = 1.5,
-                     colors = c("#2b6cb0", "#c05621", "#2f855a", "#6b46c1")[seq_along(namen)])
-      for (i in seq_along(namen)) g <- dySeries(g, namen[i], axis = if (einh[i] == e[1]) "y" else "y2")
+                     drawPoints = roh, pointSize = 1.5)
+      for (i in seq_along(namen)) g <- dySeries(g, namen[i], axis = achse[i], color = farben[i])
+      for (sp in names(extra)) g <- dySeries(g, sp, axis = extra[[sp]]$achse, color = extra[[sp]]$farbe,
+                                             strokeWidth = 0, drawPoints = TRUE, pointSize = 3.5)
       g <- dyAxis(g, "y", label = e[1])
       if (length(e) > 1) g <- dyAxis(g, "y2", label = e[2], independentTicks = TRUE)
       g <- dy_zeitachse(g)

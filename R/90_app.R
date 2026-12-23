@@ -34,7 +34,7 @@ app_server <- function(input, output, session) {
     z <- zugang()
     if (is.null(z)) zugang_ui("zugang") else forschung_ui("forschung", PARAMS, z)
   })
-  observeEvent(zugang(), forschung_server("forschung", PARAMS, abmelden = function() zugang(NULL)),
+  observeEvent(zugang(), forschung_server("forschung", PARAMS, zugang, abmelden = function() zugang(NULL)),
                once = TRUE, ignoreNULL = TRUE)
 
   output$datenstand <- renderText({

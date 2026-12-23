@@ -10,3 +10,8 @@
 .dygraph-legend { background: rgba(255,255,255,.85) !important; font-size: 0.8em !important; }
 .navbar .nav-link.active, .navbar .nav-link:hover { color: #fff !important; border-bottom: 2px solid #fff; }
 .navbar .nav-link { color: rgba(255,255,255,.8) !important; }
+.lbt-ampel { display: inline-block; color: #fff; border-radius: 10px; padding: 1px 9px; font-size: 0.8em; white-space: nowrap; }
+.lbt-log { max-height: 400px; overflow-y: auto; font-size: 0.75em; background: #f7fafc; padding: 8px; }
+.lbt-legende td { padding: 2px 6px 2px 0; font-size: 0.85em; color: #4a5568; }
+.lbt-farbfeld { display: inline-block; width: 18px; height: 12px; border: 1px solid #cbd5e0; vertical-align: middle; }
+.lbt-zitat { max-width: 60em; border-left: 3px solid #cbd5e0; padding-left: 12px; }

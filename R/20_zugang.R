@@ -4,6 +4,7 @@
 #   [{"name":"intern","hash":"…","bis":""},
 #    {"name":"Uni Beispiel","hash":"…","bis":"2027-06-30"}]
 # "bis" leer = unbegrenzt gueltig, sonst gueltig bis einschliesslich diesem Tag.
+# Optional "rolle":"admin" = zusaetzlich Reiter "Betrieb" und Flags im Explorer.
 # Neue Eintraege erzeugt man mit zugang_erzeugen() (siehe ANLEITUNG_APP.md).
 
 passwort_hash <- function(pw) {
@@ -12,10 +13,12 @@ passwort_hash <- function(pw) {
 
 lade_zugaenge <- function() {
   j <- Sys.getenv("LBT_ZUGAENGE", "")
-  if (!nzchar(j)) return(data.table(name = character(), hash = character(), bis = character()))
+  if (!nzchar(j)) return(data.table(name = character(), hash = character(), bis = character(), rolle = character()))
   z <- as.data.table(jsonlite::fromJSON(j))
   if (!"bis" %in% names(z)) z[, bis := ""]
+  if (!"rolle" %in% names(z)) z[, rolle := ""]
   z[is.na(bis), bis := ""]
+  z[is.na(rolle), rolle := ""]
   z
 }
 
@@ -27,13 +30,13 @@ zugang_pruefen <- function(pw, heute = Sys.Date()) {
   if (nrow(treffer) == 0) return(list(ok = FALSE, grund = "falsch"))
   t <- treffer[1]
   if (nzchar(t$bis) && as.Date(t$bis) < heute) return(list(ok = FALSE, grund = "abgelaufen", name = t$name))
-  list(ok = TRUE, name = t$name, bis = t$bis)
+  list(ok = TRUE, name = t$name, bis = t$bis, rolle = t$rolle)
 }
 
 # Hilfsfunktion fuer den eigenen PC: erzeugt einen Eintrag fuer LBT_ZUGAENGE.
 # Beispiel: zugang_erzeugen("Uni Beispiel", "geheimes-passwort", bis = "2027-06-30")
-zugang_erzeugen <- function(name, passwort, bis = "") {
-  jsonlite::toJSON(list(name = name, hash = passwort_hash(passwort), bis = bis), auto_unbox = TRUE)
+zugang_erzeugen <- function(name, passwort, bis = "", rolle = "") {
+  jsonlite::toJSON(list(name = name, hash = passwort_hash(passwort), bis = bis, rolle = rolle), auto_unbox = TRUE)
 }
 
 zugang_ui <- function(id) {

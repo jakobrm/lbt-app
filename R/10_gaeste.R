@@ -154,7 +154,7 @@ gaeste_server <- function(id, params) {
       layout_column_wrap(width = "200px", fill = FALSE,
         wert_kachel("EIBELSFL01", "11", 1, FARBEN[["orange"]]),
         regen,
-        wert_kachel("EIBELSFL01", "107", 0, FARBEN[["grau"]]),
+        wert_kachel("EIBELSFL01", "107", 1, FARBEN[["grau"]]),
         wert_kachel("LAINBACH01", "0001", 1, FARBEN[["blau"]], trend = TRUE),
         wert_kachel("LAINBACH01", "0006", 0, FARBEN[["gruen"]]),
         wert_kachel("LAINBACH01", "0002", 1, FARBEN[["blau"]])

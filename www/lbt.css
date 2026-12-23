@@ -15,3 +15,5 @@
 .lbt-legende td { padding: 2px 6px 2px 0; font-size: 0.85em; color: #4a5568; }
 .lbt-farbfeld { display: inline-block; width: 18px; height: 12px; border: 1px solid #cbd5e0; vertical-align: middle; }
 .lbt-zitat { max-width: 60em; border-left: 3px solid #cbd5e0; padding-left: 12px; }
+
+.lbt-meldungen li { margin-bottom: .35rem; }

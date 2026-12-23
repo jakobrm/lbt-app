@@ -148,3 +148,5 @@ verf.klasse2;unter 50 %;below 50 %
 verf.klasse3;50 bis 80 %;50 to 80 %
 verf.klasse4;80 bis 95 %;80 to 95 %
 verf.klasse5;95 % und mehr;95 % or more
+betrieb.meldungen;Alarme und Warnungen;Alerts and warnings
+betrieb.alles_ok;Keine Alarme oder Warnungen.;No alerts or warnings.

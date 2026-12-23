@@ -14,13 +14,13 @@ ampel <- function(stufe, text = NULL) {
 
 betrieb_ui <- function(id) {
   ns <- NS(id)
-  tagList(
-    div(class = "mt-3", uiOutput(ns("zusammenfassung"))),
-    layout_columns(col_widths = c(12, 12, 12),
-      card(card_header(tr("betrieb.lauf")), uiOutput(ns("lauf"))),
-      card(card_header(tr("betrieb.sensoren")), uiOutput(ns("sensoren"))),
-      card(card_header(tr("betrieb.zugaenge")), uiOutput(ns("zugaenge")))
-    )
+  # fill = FALSE: Karten so hoch wie ihr Inhalt, die Seite scrollt (sonst teilen sich die Karten die Fensterhoehe)
+  div(class = "lbt-betrieb",
+    div(class = "mt-3 mb-2", uiOutput(ns("zusammenfassung"))),
+    uiOutput(ns("meldungen")),
+    card(fill = FALSE, card_header(tr("betrieb.lauf")), uiOutput(ns("lauf"))),
+    card(fill = FALSE, card_header(tr("betrieb.sensoren")), uiOutput(ns("sensoren"))),
+    card(fill = FALSE, card_header(tr("betrieb.zugaenge")), uiOutput(ns("zugaenge")))
   )
 }
 
@@ -91,6 +91,24 @@ betrieb_server <- function(id, params, zugang) {
           strong(tr("betrieb.lauf"), ":"), ampel(lauf_stufe()),
           strong(class = "ms-3", tr("betrieb.sensoren"), ":"),
           ampel(2, paste(n2, tr("betrieb.alarm"))), ampel(1, paste(n1, tr("betrieb.warnung"))))
+    })
+
+    # Alle Alarme und Warnungen als kurze Liste direkt unter der Zusammenfassung
+    output$meldungen <- renderUI({
+      req(admin())
+      k <- sensoren()
+      if (is.null(k)) return(NULL)
+      st <- stationen_bewerten(k)
+      m_st <- lapply(which(st$stufe > 0), function(i) with(st[i], tags$li(
+        ampel(stufe), " ", strong(tr(paste0("station.", station))), ": ",
+        tr("betrieb.station_letzter", zeit_text(letzter), round(alter_h)))))
+      m_se <- lapply(which(k$stufe > 0), function(i) with(k[i], tags$li(
+        ampel(stufe), " ", strong(tr(paste0("station.", station))), " ", param_id, " ", name, ": ", gruende)))
+      if (length(m_st) + length(m_se) == 0)
+        return(div(class = "alert alert-success", tr("betrieb.alles_ok")))
+      card(fill = FALSE, class = "border-warning",
+           card_header(tr("betrieb.meldungen")),
+           tags$ul(class = "list-unstyled mb-0 lbt-meldungen", m_st, m_se))
     })
 
     output$lauf <- renderUI({

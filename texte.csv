@@ -115,7 +115,7 @@ dl.lm_flags;Flags (Qualitätskennzeichen):;Flags (quality codes):
 dl.lm_agg_roh;Rohdaten: alle übertragenen Einzelwerte mit automatischem Qualitätsflag. Spalte quelle: ftp = Datenfernübertragung, hydras = nachträglich aus Hydras ergänzt.;Raw data: all transmitted single values with automatic quality flag. Column quelle: ftp = remote transfer, hydras = added later from Hydras.
 dl.lm_agg_agg;Stunden- und Tageswerte werden nur aus Werten mit Flag 0 berechnet (Mittel, Summe usw. je Parameter, siehe oben). Ein Wert fehlt, wenn weniger als 80 % (Summen: 90 %) der erwarteten Einzelwerte vorhanden sind. Tageswerte beziehen sich auf Kalendertage in Ortszeit (MEZ/MESZ).;Hourly and daily values are computed only from values with flag 0 (mean, sum etc. per parameter, see above). A value is missing if less than 80 % (sums: 90 %) of the expected single values are available. Daily values refer to calendar days in local time (CET/CEST).
 dl.lm_zitieren;Bitte bei Verwendung angeben:;Please cite as:
-dl.zitierhinweis;Lehrstuhl für Physische Geographie, Katholische Universität Eichstätt-Ingolstadt (%s): Meteorologische und hydrologische Messdaten Lainbachtal. Bezogen über die Lainbachtal-Messdaten-App, abgerufen am %s.;Chair of Physical Geography, Catholic University of Eichstätt-Ingolstadt (%s): Meteorological and hydrological monitoring data Lainbach valley. Obtained via the Lainbachtal monitoring data app, retrieved on %s.
+dl.zitierhinweis;Lehrstuhl für Physische Geographie, Katholische Universität Eichstätt-Ingolstadt (%s): Meteorologische und hydrologische Messdaten Lainbachtal. Bezogen über die Lainbachtal-Messdaten-App, abgerufen am %s.;Chair of Physical Geography, Catholic University of Eichstätt-Ingolstadt (%s): Meteorological and hydrological monitoring data Lainbachtal. Obtained via the Lainbachtal monitoring data app, retrieved on %s.
 betrieb.titel;Betrieb;Operations
 betrieb.lauf;Aufbereitung;Processing
 betrieb.sensoren;Sensoren;Sensors
@@ -131,7 +131,7 @@ betrieb.zeitpunkt;Zeitpunkt;Time
 betrieb.flags_24h_7d;Flag 1/2 (24 h / 7 Tage);Flag 1/2 (24 h / 7 days)
 betrieb.hinweis;Hinweis;Note
 betrieb.grund_alter;seit %s h kein Wert;no value for %s h
-betrieb.grund_flags;viele verdächtige/falsche Werte (%s %% / %s %%);many suspicious/bad values (%s %% / %s %%)
+betrieb.grund_flags;viele Werte mit Flag 1/2 (letzte 24 h: %s, letzte 7 Tage: %s);many values with flag 1/2 (last 24 h: %s, last 7 days: %s)
 betrieb.sensoren_hinweis;Gelb/Rot je Parameter: deutlich älter als die übrigen Werte der Station, viele Werte mit Flag 1 oder 2, oder ein Grenzwert (Batterie, Funk, Behälter) ist über- oder unterschritten. Schwellen: Block warnungen in config.yml der Aufbereitung.;Yellow/red per parameter: much older than the other values of the station, many values with flag 1 or 2, or a limit (battery, radio, container) is exceeded. Thresholds: block warnungen in config.yml of the processing.
 betrieb.rolle;Rolle;Role
 betrieb.bis;gültig bis;valid until

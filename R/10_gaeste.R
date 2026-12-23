@@ -170,12 +170,12 @@ gaeste_server <- function(id, params) {
     }
     output$g_meteo <- renderDygraph({
       z <- zwei_reihen(letzte(), "EIBELSFL01", c("11", "1020")); req(z)
-      d <- lbt_dygraph(z, farben = unname(FARBEN[c("orange", "blau")]))
+      d <- lbt_dygraph(z, farben = unname(FARBEN[c("orange", "blau")]), ylab = names(z)[1], y2lab = names(z)[2])
       dySeries(d, names(z)[2], axis = "y2", stepPlot = TRUE, fillGraph = TRUE)
     })
     output$g_pegel <- renderDygraph({
       z <- zwei_reihen(letzte(), "LAINBACH01", c("0001", "0006")); req(z)
-      lbt_dygraph(z, farben = unname(FARBEN[c("blau", "gruen")]))
+      lbt_dygraph(z, farben = unname(FARBEN[c("blau", "gruen")]), ylab = names(z)[1], y2lab = names(z)[2])
     })
 
     # Verlauf

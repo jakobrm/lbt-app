@@ -24,6 +24,9 @@ betrieb_ui <- function(id) {
   )
 }
 
+# Anteil als Text; NA = in diesem Zeitraum keine Werte
+pct_text <- function(a) if (is.na(a)) "\u2013" else paste0(round(100 * a), " %")
+
 # Bewertung der Sensoren (eine Zeile je Station/Parameter, mit Stufe und Gruenden)
 sensoren_bewerten <- function(k, params, jetzt = Sys.time()) {
   if (is.null(k) || nrow(k) == 0) return(NULL)
@@ -42,7 +45,7 @@ sensoren_bewerten <- function(k, params, jetzt = Sys.time()) {
   k[, gruende := mapply(function(sa, ah, sf, a24, a7, gr) {
     g <- character()
     if (sa > 0) g <- c(g, tr("betrieb.grund_rueckstand", round(ah)))
-    if (sf > 0) g <- c(g, tr("betrieb.grund_flags", round(100 * fcoalesce(a24, 0)), round(100 * fcoalesce(a7, 0))))
+    if (sf > 0) g <- c(g, tr("betrieb.grund_flags", pct_text(a24), pct_text(a7)))
     if (nzchar(gr)) g <- c(g, gr)
     paste(g, collapse = "; ")
   }, s_alter, alter_h, s_flag, anteil_flag12_24h, anteil_flag12_7d, fcoalesce(grenze, ""))]
@@ -137,7 +140,7 @@ betrieb_server <- function(id, params, zugang) {
       zeilen <- lapply(seq_len(nrow(k)), function(i) with(k[i], tags$tr(
         tags$td(ampel(stufe)), tags$td(station), tags$td(param_id), tags$td(name),
         tags$td(paste(zahl(letzter_wert, 2), einheit)), tags$td(zeit_text(letzter_zeitpunkt)),
-        tags$td(paste0(round(100 * fcoalesce(anteil_flag12_24h, 0)), " % / ", round(100 * fcoalesce(anteil_flag12_7d, 0)), " %")),
+        tags$td(paste0(pct_text(anteil_flag12_24h), " / ", pct_text(anteil_flag12_7d))),
         tags$td(gruende))))
       st <- stationen_bewerten(k)
       st_zeilen <- lapply(seq_len(nrow(st)), function(i) with(st[i], p(
